@@ -4,6 +4,7 @@ import { collection, query, where, getDocs } from 'firebase/firestore'
 import { db, auth } from '../lib/firebase'
 import { signOutStaff, checkStaffAccess } from '../lib/auth'
 import AppointmentRow from '../components/AppointmentRow'
+import { nairobiDate } from '../lib/date'
 
 export default function StaffResolved() {
   const navigate = useNavigate()
@@ -14,7 +15,7 @@ export default function StaffResolved() {
   const fetchResolved = async () => {
     setLoading(true)
     try {
-      const today = new Date().toISOString().split('T')[0]
+      const today = nairobiDate()
       const q = query(
         collection(db, 'appointments'),
         where('date', '==', today),
