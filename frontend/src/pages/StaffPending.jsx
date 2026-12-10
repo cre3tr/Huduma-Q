@@ -5,6 +5,7 @@ import { httpsCallable } from 'firebase/functions'
 import { db, functions, auth } from '../lib/firebase'
 import { signOutStaff, checkStaffAccess } from '../lib/auth'
 import AppointmentRow from '../components/AppointmentRow'
+import { nairobiDate } from '../lib/date'
 
 export default function StaffPending() {
   const navigate = useNavigate()
@@ -27,7 +28,7 @@ export default function StaffPending() {
       }
     })
 
-    const today = new Date().toISOString().split('T')[0]
+    const today = nairobiDate()
     const q = query(
       collection(db, 'appointments'),
       where('date', '==', today),
