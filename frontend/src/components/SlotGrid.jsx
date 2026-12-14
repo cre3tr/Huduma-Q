@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchSlots, isAvailable } from '../lib/slots'
+import { nairobiSlotTime } from '../lib/date'
 
 /**
  * SlotGrid — renders available/unavailable slots for a given date + service.
@@ -40,7 +41,7 @@ export default function SlotGrid({ date, service, onSlotSelect }) {
     loadSlots()
   }, [date, service])
 
-  const isPast = (slotTime) => new Date(`${date}T${slotTime}`) <= new Date()
+  const isPast = (slotTime) => nairobiSlotTime(date, slotTime) <= new Date()
 
   if (loading) return <div className="py-10 text-center text-sm text-gray-400 animate-pulse">Loading slots…</div>
   if (fetchError) return <div className="py-10 text-center text-sm text-red-500">Could not load slots — refresh and try again.</div>

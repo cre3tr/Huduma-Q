@@ -11,3 +11,6 @@ firestore-debug.log
 .env.*
 !.env.example
 !**/.env.example
+
+# local audit reports live in haven-ea
+AUDIT-*.md

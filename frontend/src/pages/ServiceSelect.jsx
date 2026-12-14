@@ -5,6 +5,7 @@ import { functions } from '../lib/firebase'
 import { useBooking } from '../context/bookingState'
 import ServiceCard from '../components/ServiceCard'
 import SlotGrid from '../components/SlotGrid'
+import { nairobiDate } from '../lib/date'
 
 const SERVICES = [
   { id: 'new_id', title: 'New ID Application', duration: 20, requirements: ['Original birth certificate', '2 passport photos', 'KES 300 fee'] },
@@ -16,9 +17,8 @@ export default function ServiceSelect() {
   const navigate = useNavigate()
   const { citizen, sessionToken, selectedService, setSelectedService, setHeldSlot } = useBooking()
 
-  const todayStr = new Date().toISOString().split('T')[0]
-  const tmrw = new Date(); tmrw.setDate(tmrw.getDate() + 1)
-  const tomorrowStr = tmrw.toISOString().split('T')[0]
+  const todayStr = nairobiDate()
+  const tomorrowStr = nairobiDate(1)
 
   const [date, setDate] = useState(todayStr)
   const [holding, setHolding] = useState(false)
